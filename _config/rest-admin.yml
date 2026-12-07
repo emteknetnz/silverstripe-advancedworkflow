@@ -1,0 +1,17 @@
+---
+Name: advancedworkflow-rest-admin
+---
+SilverStripe\Admin\Api\ActionRegistry:
+  actions:
+    - name: workflow-start
+      classes: [SilverStripe\CMS\Model\SiteTree]
+      can: canEdit
+      handler: Symbiote\AdvancedWorkflow\Api\StartWorkflowHandler
+    - name: workflow-transition
+      classes: [SilverStripe\CMS\Model\SiteTree]
+      can: canEditWorkflow
+      handler: Symbiote\AdvancedWorkflow\Api\TransitionHandler
+SilverStripe\Admin\Api\ApiController:
+  sub_resources:
+    - name: workflow
+      list: Symbiote\AdvancedWorkflow\Api\WorkflowHandler
