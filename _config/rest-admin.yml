@@ -11,7 +11,17 @@ SilverStripe\Admin\Api\ActionRegistry:
       classes: [SilverStripe\CMS\Model\SiteTree]
       can: canEditWorkflow
       handler: Symbiote\AdvancedWorkflow\Api\TransitionHandler
+    - name: schedule
+      classes: [SilverStripe\CMS\Model\SiteTree]
+      can: canPublish
+      handler: Symbiote\AdvancedWorkflow\Api\ScheduleHandler
+    - name: cancel-schedule
+      classes: [SilverStripe\CMS\Model\SiteTree]
+      can: canPublish
+      handler: Symbiote\AdvancedWorkflow\Api\CancelScheduleHandler
 SilverStripe\Admin\Api\ApiController:
   sub_resources:
     - name: workflow
       list: Symbiote\AdvancedWorkflow\Api\WorkflowHandler
+    - name: schedule
+      list: Symbiote\AdvancedWorkflow\Api\ScheduleStateHandler
